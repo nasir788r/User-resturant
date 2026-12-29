@@ -1,0 +1,3 @@
+ALTER TABLE "User"
+  ADD COLUMN "accountStatus" TEXT NOT NULL DEFAULT 'ACTIVE',
+  ADD COLUMN "lastLoginAt" TIMESTAMP(3);

@@ -1,0 +1,6 @@
+import { Link } from 'react-router-dom';
+import { formatPrice } from '../../../../utils/currency';
+
+export default function Reservations({ reservations }) {
+  return <div><h2 className="text-xl font-semibold">My reservations</h2>{reservations.length ? <ul className="mt-4 space-y-3">{reservations.map(reservation => <li key={reservation.id} className="rounded-xl border border-white/10 p-4 text-sm"><p className="font-medium">{new Date(reservation.date).toLocaleDateString(undefined, { timeZone: 'UTC' })} · {reservation.time}–{new Date(reservation.endAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Karachi' })}</p><p className="mt-1 text-white/55">Table {reservation.table?.number ?? '—'} · {reservation.guests} guests · {reservation.durationHours} hours · {reservation.status.replaceAll('_', ' ')}</p><p className="mt-1 text-white/55">Reservation payment {formatPrice(reservation.advanceAmount, 'PKR')} · {reservation.payment?.status || 'NOT PAID'}</p>{reservation.status === 'PENDING' && <Link className="mt-2 inline-flex font-semibold text-[#FDBA74]" to={`/reservations/${reservation.id}/payment`}>Continue payment</Link>}</li>)}</ul> : <p className="mt-3 text-sm text-white/55">No reservations yet. <Link className="text-[#FDBA74]" to="/private-dining">Visit private dining</Link></p>}</div>;
+}
